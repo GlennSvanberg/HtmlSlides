@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deck Demo</title>
+  <link rel="stylesheet" href="deck.css" />
+</head>
+<body>
+  <div class="slideshow" role="presentation">
+    <main class="slides" id="slides">
+      <section id="slide-1" class="slide" tabindex="0">
+        <div class="slide-content">
+          <p class="slide-primary">Why HTML slides now?</p>
+          <h2 class="slide-title">Replace clunky PowerPoint with code</h2>
+          <ul class="slide-bullets">
+            <li>Every slide is HTML—easily templated, versioned, and styled.</li>
+            <li>Share as static pages or embed inside builders.</li>
+            <li>Consistent typography + layout without fighting the UI.</li>
+          </ul>
+        </div>
+        <div class="slide-footer">
+          <span>Slide 01 · Strategy</span>
+          <a href="#deep-dive-template" class="deep-link">Layout details</a>
+        </div>
+      </section>
+
+      <section id="slide-2" class="slide" tabindex="0">
+        <div class="slide-content">
+          <p class="slide-primary">Navigation + Delivery</p>
+          <h2 class="slide-title">Controls really matter</h2>
+          <ol class="slide-bullets">
+            <li>Prev/next buttons mirror PowerPoint arrows.</li>
+            <li>Keyboard shortcuts (space, arrows, pgup/pgdn) keep pace.</li>
+            <li>Query string updates let you bookmark/slide share.</li>
+          </ol>
+        </div>
+        <div class="slide-footer">
+          <span>Slide 02 · Mechanics</span>
+          <a href="#deep-dive-nav" class="deep-link">Navigation logic</a>
+        </div>
+      </section>
+
+      <section id="slide-3" class="slide" tabindex="0">
+        <div class="slide-content">
+          <p class="slide-primary">Next steps</p>
+          <h2 class="slide-title">Ship it like a PPT deck</h2>
+          <ul class="slide-bullets">
+            <li>Template new decks quickly by copying slide sections.</li>
+            <li>Adjust colors and spacing through <code>deck.css</code>.</li>
+            <li>Wrap this layout with an editor or start from prompts.</li>
+          </ul>
+        </div>
+        <div class="slide-footer">
+          <span>Slide 03 · Outcome</span>
+          <a href="#deep-dive-outcome" class="deep-link">Outcome breakdown</a>
+        </div>
+      </section>
+    </main>
+
+    <div class="slide-controls" aria-label="Slide controls">
+      <button class="control" data-action="prev" aria-label="Previous slide">← Prev</button>
+      <div class="slide-progress" aria-live="polite"></div>
+      <button class="control" data-action="next" aria-label="Next slide">Next →</button>
+    </div>
+  </div>
+
+  <section id="deep-dive-template" class="deep-dive">
+    <div class="deep-panel">
+      <h3>Layout Deep Dive</h3>
+      <p>Slides stack absolutely so only one card is visible at a time. This mirrors how a deck changes slides.</p>
+      <a href="/demo?slide=1" class="btn">Back to slide</a>
+    </div>
+  </section>
+
+  <section id="deep-dive-nav" class="deep-dive">
+    <div class="deep-panel">
+      <h3>Navigation Deep Dive</h3>
+      <p>Keyboard + buttons share the same state. URL params keep the deck shareable.</p>
+      <a href="/demo?slide=2" class="btn">Back</a>
+    </div>
+  </section>
+
+  <section id="deep-dive-outcome" class="deep-dive">
+    <div class="deep-panel">
+      <h3>Outcome Deep Dive</h3>
+      <p>Because it's HTML + CSS, you can export this to static hosting with ppt-like flow.</p>
+      <a href="/demo?slide=3" class="btn">Back</a>
+    </div>
+  </section>
+
+  <script src="deck.js"></script>
+</body>
+</html>
