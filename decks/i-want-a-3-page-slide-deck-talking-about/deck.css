@@ -11,23 +11,35 @@
   font-family: 'Space Grotesk', system-ui, sans-serif;
 }
 
+/* ============================================
+   SLIDE CONTENT CONTAINER
+   
+   VIEWPORT: 1600x900px - all content must fit.
+   ============================================ */
 .slide-content {
   position: relative;
   display: grid;
   gap: clamp(0.8rem, 1.6vw, 1.4rem);
   padding: clamp(1.6rem, 2.6vw, 2.6rem);
   height: 100%;
+  width: 100%;
   box-sizing: border-box;
   color: var(--text);
   background:
     radial-gradient(120% 120% at 5% 0%, rgba(56, 189, 248, 0.18), transparent 55%),
     radial-gradient(120% 120% at 90% 10%, rgba(249, 115, 22, 0.2), transparent 50%),
     linear-gradient(135deg, var(--bg), var(--bg-alt));
+  /* Critical viewport constraints */
   overflow: hidden;
+  min-height: 0;
+  min-width: 0;
+  max-height: 100%;
+  max-width: 100%;
 }
 
 .slide-content > * {
   min-height: 0;
+  min-width: 0;
 }
 
 .eyebrow {
@@ -78,6 +90,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.7rem, 1.6vw, 1.1rem);
+  min-height: 0;
+  overflow: hidden;
 }
 
 .hero-card {
@@ -117,6 +131,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.7rem, 1.4vw, 1rem);
+  min-height: 0;
+  overflow: hidden;
 }
 
 .panel {
@@ -165,6 +181,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.7rem, 1.4vw, 1rem);
+  min-height: 0;
+  overflow: hidden;
 }
 
 .story-card {

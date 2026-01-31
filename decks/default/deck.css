@@ -1,3 +1,19 @@
+/* ============================================
+   DEFAULT DECK THEME
+   
+   VIEWPORT: 1600x900px (16:9 aspect ratio)
+   All content must fit within this viewport.
+   
+   SLIDE STRUCTURE:
+   Each slide HTML should follow this pattern:
+   <div class="slide-content fit-to-slide">
+     <p class="slide-eyebrow">Section</p>
+     <h2 class="slide-title">Title</h2>
+     <p class="slide-subtitle">Subtitle text</p>
+     <ul class="slide-bullets">...</ul>
+   </div>
+   ============================================ */
+
 :root {
   --bg: #0b1124;
   --surface: rgba(13, 15, 24, 0.92);
@@ -8,19 +24,60 @@
   font-family: 'Space Grotesk', system-ui, sans-serif;
 }
 
+/* ============================================
+   SLIDE CONTENT CONTAINER
+   
+   The .slide-content class is the primary container.
+   Combined with .fit-to-slide, it ensures content
+   fills the viewport without overflow.
+   ============================================ */
+.slide-content {
+  display: grid;
+  gap: clamp(0.9rem, 1.6vw, 1.4rem);
+  padding: clamp(2.5rem, 4vw, 4rem);
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  /* Ensure content stays within viewport */
+  min-height: 0;
+  min-width: 0;
+  max-height: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  /* Default alignment */
+  align-content: start;
+  justify-items: start;
+}
+
+/* ============================================
+   TEXT ELEMENTS
+   ============================================ */
 .slide-eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.35em;
   font-size: 0.7rem;
   color: var(--accent);
+  margin: 0;
+  flex-shrink: 0;
 }
 
 .slide-title {
   font-family: 'Fraunces', serif;
   font-size: clamp(2.4rem, 4vw, 3.4rem);
   margin: 0;
+  flex-shrink: 0;
+  line-height: 1.15;
 }
 
+.slide-subtitle {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 1.05rem;
+  margin: 0;
+  max-width: 70ch;
+}
+
+/* Special text effect */
 .code-glow {
   background: linear-gradient(120deg, #1ff6d1 0%, #2dd4bf 45%, #5eead4 100%);
   -webkit-background-clip: text;
@@ -31,42 +88,49 @@
     0 0 22px rgba(31, 246, 209, 0.45);
 }
 
-.slide-subtitle {
-  color: var(--muted);
-  line-height: 1.6;
-  font-size: 1.05rem;
-}
-
+/* ============================================
+   BULLET LISTS
+   ============================================ */
 .slide-bullets {
   margin: 0;
   padding-left: 1.2rem;
   line-height: 1.7;
+  /* Prevent overflow - bullets will be clipped if too many */
+  min-height: 0;
+  overflow: hidden;
 }
 
 .slide-bullets li {
   color: var(--accent);
+  margin-bottom: 0.4rem;
 }
 
-.slide-content {
-  display: grid;
-  gap: clamp(0.9rem, 1.6vw, 1.4rem);
-  padding: clamp(1.8rem, 3vw, 3rem);
-  height: 100%;
-  box-sizing: border-box;
+.slide-bullets li:last-child {
+  margin-bottom: 0;
 }
 
+/* ============================================
+   LAYOUT COMPONENTS
+   ============================================ */
+
+/* Two-column split layout */
 .split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1.5rem;
   align-items: center;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
 
+/* Media container for images/videos */
 .media {
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  min-height: 220px;
+  min-height: 0;
+  max-height: 100%;
 }
 
 .media img {

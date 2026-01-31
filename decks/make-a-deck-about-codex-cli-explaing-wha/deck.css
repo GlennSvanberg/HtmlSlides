@@ -15,6 +15,11 @@
   font-family: 'Unbounded', system-ui, sans-serif;
 }
 
+/* ============================================
+   SLIDE CONTENT CONTAINER
+   
+   VIEWPORT: 1600x900px - all content must fit.
+   ============================================ */
 .slide-content.fit-to-slide {
   width: 100%;
   height: 100%;
@@ -27,6 +32,12 @@
     radial-gradient(1200px 600px at 10% 10%, rgba(70, 240, 208, 0.15), transparent 60%),
     radial-gradient(900px 500px at 85% 20%, rgba(138, 162, 255, 0.16), transparent 60%),
     linear-gradient(135deg, var(--bg-1), var(--bg-2) 50%, var(--bg-3));
+  /* Critical viewport constraints */
+  min-height: 0;
+  min-width: 0;
+  max-height: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .eyebrow {
@@ -66,18 +77,32 @@ h1, h2, h3 {
   color: var(--accent);
 }
 
+/* ============================================
+   GRID LAYOUTS
+   
+   Responsive grids with viewport constraints.
+   ============================================ */
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.9rem, 1.6vw, 1.4rem);
+  min-height: 0;
+  overflow: hidden;
 }
 
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.2rem, 2.4vw, 2.2rem);
+  min-height: 0;
+  overflow: hidden;
 }
 
+/* ============================================
+   PANELS
+   
+   Card-like containers with proper overflow.
+   ============================================ */
 .panel {
   background: var(--panel);
   border: 1px solid var(--stroke);
@@ -85,6 +110,8 @@ h1, h2, h3 {
   padding: clamp(1rem, 2vw, 1.7rem);
   display: grid;
   gap: 0.7rem;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .panel-strong {
