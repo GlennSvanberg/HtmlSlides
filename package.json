@@ -1,16 +1,26 @@
 {
-  "name": "presentation",
-  "version": "1.0.0",
-  "description": "HTML+CSS slide deck served through a minimal Node landing page",
-  "main": "server.js",
+  "name": "html-slides",
+  "version": "2.0.0",
+  "description": "HTML+CSS slide studio with a Next.js editor and filesystem-backed decks",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
   },
-  "keywords": ["presentation", "html", "css", "node"],
-  "author": "Glenn",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
-    "express": "^5.2.1"
+    "next": "14.2.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.10",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.5",
+    "typescript": "5.5.4"
   }
 }
