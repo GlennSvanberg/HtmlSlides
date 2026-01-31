@@ -290,18 +290,36 @@ button {
   transform-origin: center;
 }
 
+/* ============================================
+   SLIDE VIEWPORT SYSTEM
+   
+   Each slide has a fixed viewport of 1600x900px (16:9).
+   The viewport is scaled to fit the browser window.
+   All slide content MUST fit within this viewport.
+   
+   STRUCTURE REQUIREMENTS:
+   - Each slide HTML should have a single root element with class "slide-content"
+   - Use "fit-to-slide" class on the root for full viewport filling
+   - Content is automatically contained - no overflow allowed
+   ============================================ */
+
 .slide {
   position: absolute;
   inset: 0;
   padding: 0;
   display: grid;
   grid-template-rows: 1fr;
-  gap: 1.5rem;
   opacity: 0;
   transform: translateY(25px);
   transition: opacity 0.4s ease, transform 0.4s ease;
   background: var(--surface);
+  /* Critical: prevent any content from escaping the slide viewport */
   overflow: hidden;
+  /* Ensure the slide fills exactly its container */
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .slide.active {
@@ -309,28 +327,84 @@ button {
   transform: translateY(0);
 }
 
+/* The wrapper div injected by React's dangerouslySetInnerHTML */
 .slide > div {
   height: 100%;
-}
-
-.slide > div > .slide-content {
-  height: 100%;
+  width: 100%;
   min-height: 0;
+  min-width: 0;
   overflow: hidden;
 }
 
+/* Primary slide content container - must fill viewport exactly */
+.slide > div > .slide-content,
+.slide-content {
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  max-height: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   FIT-TO-SLIDE: Standard full-viewport layout
+   
+   Use this class on your slide-content root element.
+   It provides a grid layout that fills the viewport
+   and automatically constrains content.
+   ============================================ */
 .fit-to-slide {
   height: 100%;
   width: 100%;
+  min-height: 0;
+  min-width: 0;
+  max-height: 100%;
+  max-width: 100%;
   display: grid;
+  /* Content starts at top, allowing natural flow */
   align-content: start;
-  gap: inherit;
+  /* Center content horizontally */
+  justify-items: center;
+  gap: clamp(0.8rem, 1.5vw, 1.5rem);
+  overflow: hidden;
+  box-sizing: border-box;
 }
+
+/* ============================================
+   FIT-TO-SLIDE VARIANTS
+   ============================================ */
+
+/* Center content both horizontally and vertically */
+.fit-to-slide.centered {
+  align-content: center;
+  justify-content: center;
+}
+
+/* Spread content to fill vertical space */
+.fit-to-slide.spread {
+  align-content: space-between;
+}
+
+/* Stack content with equal spacing */
+.fit-to-slide.spaced {
+  align-content: space-evenly;
+}
+
+/* ============================================
+   SLIDE CONTENT ELEMENTS
+   
+   These are the standard building blocks for slides.
+   All elements are designed to work within the viewport.
+   ============================================ */
 
 .slide-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .slide-eyebrow {
@@ -338,39 +412,57 @@ button {
   letter-spacing: 0.35em;
   font-size: 0.7rem;
   color: var(--accent);
+  flex-shrink: 0;
 }
 
 .slide-title {
   font-family: var(--font-serif);
   font-size: clamp(2.2rem, 4vw, 3.2rem);
   margin: 0;
+  flex-shrink: 0;
+  /* Prevent long titles from breaking layout */
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
 }
 
 .slide-subtitle {
   color: var(--muted);
   font-size: 1.05rem;
   line-height: 1.5;
+  flex-shrink: 0;
+  /* Allow subtitle to shrink if needed */
+  min-height: 0;
 }
 
+/* Bullet lists with proper containment */
 .slide-bullets {
   margin: 0;
   padding-left: 1.2rem;
   line-height: 1.7;
+  /* Allow bullets to shrink when viewport is constrained */
+  min-height: 0;
+  overflow: hidden;
 }
 
+/* Split layout for two-column content */
 .slide-split {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1.5rem;
   align-items: center;
+  min-height: 0;
+  overflow: hidden;
 }
 
+/* Media containers with proper aspect ratio handling */
 .slide-media {
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: rgba(15, 20, 40, 0.8);
-  min-height: 220px;
+  min-height: 0;
+  max-height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -388,6 +480,52 @@ button {
   justify-content: space-between;
   color: var(--muted);
   font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+/* ============================================
+   OVERFLOW PREVENTION UTILITIES
+   
+   Use these classes to handle content that might
+   overflow the viewport.
+   ============================================ */
+
+/* Scrollable content area (use sparingly) */
+.slide-scrollable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+  max-height: 100%;
+}
+
+/* Truncate text with ellipsis */
+.slide-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Clamp multi-line text */
+.slide-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.slide-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.slide-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .slide-controls {
